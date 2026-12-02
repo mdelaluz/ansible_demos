@@ -1,0 +1,9 @@
+- name: Leer archivo XML
+  ansible.builtin.slurp:
+    src: /archivo/pruebaAnsible.xml
+  register: xml_raw
+ 
+- name: Guardar como archivo YAML
+  ansible.builtin.copy:
+    content: "{{ xml_raw.content | b64decode | from_xml | to_nice_yaml }}"
+    dest: /archivo/pruebaAnsible.yaml
